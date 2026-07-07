@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Иракли и Святой Влас | Полевой справочник</title>
+    <meta
+      name="description"
+      content="Интерактивный полевой справочник побережья Чёрного моря: виды, явления, безопасность и места поиска для Иракли и Святого Власа."
+    />
+    <link rel="preload" href="assets/black-sea-hero.png" as="image" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="hero">
+        <img class="hero__image" src="assets/black-sea-hero.png" alt="Побережье Чёрного моря с песком, дюнами и каменистым берегом" />
+        <div class="hero__shade"></div>
+        <nav class="topbar" aria-label="Основная навигация">
+          <a class="brand" href="#top" aria-label="В начало">
+            <span class="brand__mark"></span>
+            <span>Black Sea Field Guide</span>
+          </a>
+          <div class="topbar__links">
+            <a href="#explore">Искать</a>
+            <a href="#safety">Осторожно</a>
+            <a href="#map">Места</a>
+          </div>
+        </nav>
+        <section class="hero__content" id="top">
+          <p class="eyebrow">Иракли · Святой Влас · 109 карточек</p>
+          <h1>Полевой справочник для прогулки у Чёрного моря</h1>
+          <p class="hero__lead">
+            Живые карточки видов и береговых явлений: где заметить, когда искать, что не трогать и чем отличаются песчаный Иракли и каменистый Святой Влас.
+          </p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#explore">
+              <span>Открыть справочник</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </a>
+            <a class="button button--ghost" href="#safety">Что опасно</a>
+          </div>
+        </section>
+      </header>
+
+      <main>
+        <section class="intro-band" aria-label="Краткая сводка">
+          <div class="stat-tile">
+            <span id="statSpecies">94</span>
+            <p>видов</p>
+          </div>
+          <div class="stat-tile">
+            <span id="statPhenomena">15</span>
+            <p>явлений</p>
+          </div>
+          <div class="stat-tile">
+            <span id="statCategories">8</span>
+            <p>разделов</p>
+          </div>
+          <div class="stat-tile stat-tile--wide">
+            <span>бережно</span>
+            <p>пустые раковины можно рассматривать, живых животных и дюнные растения не собирать</p>
+          </div>
+        </section>
+
+        <section class="place-comparison" id="map">
+          <div class="section-heading">
+            <p class="eyebrow">Две прогулки</p>
+            <h2>Один берег, два сценария поиска</h2>
+          </div>
+          <div class="place-grid">
+            <article class="place-card place-card--sand">
+              <div class="place-card__visual" aria-hidden="true">
+                <span class="wave wave--one"></span>
+                <span class="wave wave--two"></span>
+                <span class="shell shell--one"></span>
+                <span class="shell shell--two"></span>
+              </div>
+              <h3>Иракли</h3>
+              <p>Песок, дюны, ракушечные полосы после волн, пресноватые следы у устья и сезонные береговые явления.</p>
+              <button class="place-filter" data-place="irakli">Показать вероятное</button>
+            </article>
+            <article class="place-card place-card--stone">
+              <div class="place-card__visual" aria-hidden="true">
+                <span class="rock rock--one"></span>
+                <span class="rock rock--two"></span>
+                <span class="weed weed--one"></span>
+                <span class="weed weed--two"></span>
+              </div>
+              <h3>Святой Влас</h3>
+              <p>Камни, пирсы, волнорезы и марина: больше шансов увидеть обрастания, бычков, крабов и водоросли.</p>
+              <button class="place-filter" data-place="sveti">Показать вероятное</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="safety-strip" id="safety">
+          <div>
+            <p class="eyebrow">Красные флажки</p>
+            <h2>Сначала безопасность, потом находки</h2>
+          </div>
+          <div class="hazard-list" id="hazardList"></div>
+        </section>
+
+        <section class="explorer" id="explore">
+          <div class="section-heading">
+            <p class="eyebrow">Справочник</p>
+            <h2>Ищи по месту, группе или ощущениям</h2>
+          </div>
+
+          <div class="control-deck" aria-label="Фильтры справочника">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m16.5 16.5 4 4" /></svg>
+              <input id="searchInput" type="search" placeholder="рапан, медуза, песок, после шторма..." autocomplete="off" />
+            </label>
+            <div class="segmented" role="group" aria-label="Место">
+              <button class="is-active" data-place-mode="all">Оба места</button>
+              <button data-place-mode="irakli">Иракли</button>
+              <button data-place-mode="sveti">Святой Влас</button>
+            </div>
+            <div class="segmented" role="group" aria-label="Тип">
+              <button class="is-active" data-kind="all">Все</button>
+              <button data-kind="species">Виды</button>
+              <button data-kind="phenomenon">Явления</button>
+            </div>
+          </div>
+
+          <div class="category-rail" id="categoryRail" aria-label="Категории"></div>
+
+          <div class="results-meta">
+            <p id="resultCount">Загрузка...</p>
+            <button class="quiet-button" id="resetFilters">Сбросить</button>
+          </div>
+
+          <div class="card-grid" id="cardGrid"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="detail-dialog" id="detailDialog">
+      <button class="dialog-close" id="dialogClose" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+      <div id="dialogContent"></div>
+    </dialog>
+
+    <script src="data/guide-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
